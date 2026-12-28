@@ -12,6 +12,7 @@ from typing import Union, Any
 import pygame
 
 from .constants import WHITE
+from .type_definitions import ImagePath
 
 resource_package = __package__
 
@@ -44,14 +45,15 @@ _default_colors: dict[str, dict[str, pygame.Color]] = {
 
 
 def set_button_background(
-    button_background_path: str, button_hovered_background_path: str
+    button_background_path: ImagePath,
+    button_hovered_background_path: ImagePath,
 ) -> None:
     """
     Set the default backgrounds for buttons.
 
     Keyword Args:
-        button_background_path (str): the path to the background sprite to be set.
-        button_hovered_background_path (str): the path to the background sprite when hovering to be set.
+        button_background_path (ImagePath): the path to the background sprite to be set.
+        button_hovered_background_path (ImagePath): path to the hover background image.
     """
     _default_sprites["button_background"]["inactive"] = os.path.abspath(
         button_background_path
@@ -62,14 +64,15 @@ def set_button_background(
 
 
 def set_dynamic_button_background(
-    button_background_path: str, button_hovered_background_path: str
+    button_background_path: ImagePath,
+    button_hovered_background_path: ImagePath,
 ) -> None:
     """
     Set the default backgrounds for dynamic buttons.
 
     Keyword Args:
-        button_background_path (str): the path to the background sprite to be set.
-        button_hovered_background_path (str): the path to the background sprite when hovering to be set.
+        button_background_path (ImagePath): the path to the background sprite to be set.
+        button_hovered_background_path (ImagePath): path to the hover background image.
     """
     _default_sprites["dynamic_button_background"]["inactive"] = os.path.abspath(
         button_background_path
@@ -79,12 +82,12 @@ def set_dynamic_button_background(
     )
 
 
-def set_info_box_background(info_box_background_path: str) -> None:
+def set_info_box_background(info_box_background_path: ImagePath) -> None:
     """
     Set the default background for infoboxes.
 
     Keyword Args:
-        info_box_background_path (str): the path to the background sprite to be set.
+        info_box_background_path (ImagePath): the path to the background sprite to be set.
     """
     _default_sprites["info_box_background"] = os.path.abspath(info_box_background_path)
 

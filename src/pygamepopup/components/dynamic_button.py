@@ -12,7 +12,7 @@ import pygame
 
 from ..configuration import _default_fonts
 from ..constants import WHITE, BUTTON_SIZE
-from ..type_definitions import Position, Margin
+from ..type_definitions import Position, Margin, ImagePath
 from .button import Button
 
 
@@ -36,9 +36,8 @@ class DynamicButton(Button):
             (it could be the name of the dynamic button in a way).
         size (str): the size of the button following the format "(width, height)", defaults to BUTTON_SIZE.
         position (Position): the position of the element on the screen.
-        background_path (str | None): the path to the image corresponding to the sprite of the element.
-        background_hover_path (str | None): the path to the image corresponding to the sprite of the element
-            when it has the focus.
+        background_path (ImagePath | None): path to the background image.
+        background_hover_path (ImagePath | None): path to the hover background image.
         no_background (bool): specify whether a background should be present or not, defaults to False.
         margin (Margin): a tuple containing the margins of the box.
             Should be in the form "(top_margin, right_margin, bottom_margin, left_margin)", defaults to (0, 0, 0, 0).
@@ -61,8 +60,8 @@ class DynamicButton(Button):
         base_title: str,
         size: tuple[int, int] = BUTTON_SIZE,
         position: Position = pygame.Vector2(0, 0),
-        background_path: str | None = None,
-        background_hover_path: str | None = None,
+        background_path: ImagePath | None = None,
+        background_hover_path: ImagePath | None = None,
         no_background: bool = False,
         margin: Margin = (0, 0, 0, 0),
         disabled: bool = False,

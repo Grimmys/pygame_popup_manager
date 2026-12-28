@@ -14,7 +14,7 @@ from pygame.surface import Surface
 
 from .box_element import BoxElement
 from ..constants import IMAGE_SIZE
-from ..type_definitions import Position, Margin
+from ..type_definitions import Position, Margin, ImagePath
 
 
 class Image(BoxElement):
@@ -23,7 +23,7 @@ class Image(BoxElement):
     centered according to its position.
 
     Keyword arguments:
-        image_path (str): the relative path to the image that should be displayed.
+        image_path (ImagePath): the path to the image that should be displayed.
         size (tuple[int, int]): the size of the image following the format "(width, height)",
             defaults to :const:`~pygamepopup.constants.IMAGE_SIZE`.
         position (Position): the position of the image on the screen.
@@ -34,7 +34,7 @@ class Image(BoxElement):
 
     def __init__(
         self,
-        image_path: str,
+        image_path: ImagePath,
         size: tuple[int, int] = IMAGE_SIZE,
         position: Position = pygame.Vector2(0, 0),
         margin: Margin = (0, 0, 0, 0),

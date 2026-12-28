@@ -22,7 +22,7 @@ from ..constants import (
     MARGIN_LINKED_ELEMENT,
     DEFAULT_POPUP_WIDTH,
 )
-from ..type_definitions import Position
+from ..type_definitions import Position, ImagePath
 
 
 class _Row:
@@ -53,12 +53,10 @@ class InfoBox:
         element linked or screen
         has_close_button (bool): whether a close button should be added at the bottom or not, defaults to True
         title_color (pygame.Color): the color of the title
-        background_path (str | None): the path corresponding to the image that should be the sprite of the infoBox
+        background_path (ImagePath | None): path to the popup background image.
         close_button_text (str | None): the text that will be shown on close button
-        close_button_background_path (str | None): the path to the image corresponding to the sprite of the close button
-            if there should be one
-        close_button_background_hover_path (str | None): the path to the image corresponding to the sprite of
-            the close button when it is hovered if there should be one
+        close_button_background_path (ImagePath | None): path to the close button background.
+        close_button_background_hover_path (ImagePath | None): path to the close button hover image.
         visible_on_background (bool): whether the popup is visible on background or not, defaults to True
         has_vertical_separator (bool): whether there should be a line splitting the infoBox in two at middle width or
             not, defaults to False
@@ -85,10 +83,10 @@ class InfoBox:
         position: Position | None = None,
         has_close_button: bool = True,
         title_color: pygame.Color = WHITE,
-        background_path: str | None = None,
+        background_path: ImagePath | None = None,
         close_button_text: str | None = None,
-        close_button_background_path: str | None = None,
-        close_button_background_hover_path: str | None = None,
+        close_button_background_path: ImagePath | None = None,
+        close_button_background_hover_path: ImagePath | None = None,
         visible_on_background: bool = True,
         has_vertical_separator: bool = False,
         identifier: str = "",
@@ -114,8 +112,8 @@ class InfoBox:
             if close_button_text is not None
             else _default_texts["close_button"]
         )
-        self.__close_button_background_path: str | None = close_button_background_path
-        self.__close_button_background_hover_path: str | None = (
+        self.__close_button_background_path: ImagePath | None = close_button_background_path
+        self.__close_button_background_hover_path: ImagePath | None = (
             close_button_background_hover_path
         )
         self.__elements: list[_Row] = self.init_elements()

@@ -14,7 +14,7 @@ import pygame
 from .button import Button
 from ..configuration import _default_sprites
 from ..constants import WHITE, MIDNIGHT_BLUE, IMAGE_BUTTON_SIZE
-from ..type_definitions import Position, Margin
+from ..type_definitions import Position, Margin, ImagePath
 
 
 class ImageButton(Button):
@@ -30,9 +30,9 @@ class ImageButton(Button):
             defaults to IMAGE_BUTTON_SIZE.
         title (str): the text that should be displayed at the center of the element.
         position (Position): the position of the element on the screen.
-        background_path (str | None): the path to the image corresponding to the sprite of the element.
-        frame_background_path (str | None): the path to the background for the frame.
-        frame_background_hover_path (str | None): the path to the background for the frame when the mouse is over.
+        background_path (ImagePath | None): path to the background image.
+        frame_background_path (ImagePath | None): the path to the background for the frame.
+        frame_background_hover_path (ImagePath | None): path to the frame image on hover.
         margin (Margin): a tuple containing the margins of the box.
             Should be in the form "(top_margin, right_margin, bottom_margin, left_margin)", defaults to (0, 0, 0, 0).
         disabled (bool): a boolean indicating if it is not possible to interact with the button, defaults to False.
@@ -44,7 +44,7 @@ class ImageButton(Button):
             defaults to MIDNIGHT_BLUE.
         complementary_text_lines (list[str] | None): the other text lines that should be displayed in addition of
             the title.
-        image_path (str | None): the relative path to the image that should be displayed on the left (inside of the frame).
+        image_path (ImagePath | None): path to the image inside the frame.
         column_span (int): the number of columns the element should span, defaults to 1.
     """
 
@@ -54,9 +54,9 @@ class ImageButton(Button):
         size: tuple[int, int] = IMAGE_BUTTON_SIZE,
         title: str = "",
         position: Position = pygame.Vector2(0, 0),
-        background_path: str | None = None,
-        frame_background_path: str | None = None,
-        frame_background_hover_path: str | None = None,
+        background_path: ImagePath | None = None,
+        frame_background_path: ImagePath | None = None,
+        frame_background_hover_path: ImagePath | None = None,
         margin: Margin = (0, 0, 0, 0),
         disabled: bool = False,
         font: pygame.font.Font | None = None,
@@ -64,7 +64,7 @@ class ImageButton(Button):
         font_hover: pygame.font.Font | None = None,
         text_hover_color: pygame.Color | None = None,
         complementary_text_lines: list[str] | None = None,
-        image_path: str | None = None,
+        image_path: ImagePath | None = None,
         column_span: int = 1,
     ) -> None:
         super().__init__(
@@ -122,7 +122,9 @@ class ImageButton(Button):
         self.sprite_hover.blit(frame_hover, frame_position)
 
     def render_sprite(
-        self, background_path: str | None, rendered_text_lines: Sequence[pygame.Surface]
+        self,
+        background_path: ImagePath | None,
+        rendered_text_lines: Sequence[pygame.Surface],
     ) -> pygame.Surface:
         """
         Compute the rendering of the image button with the given background and text lines.
@@ -133,7 +135,7 @@ class ImageButton(Button):
             pygame.Surface: the generated surface.
 
         Keyword arguments:
-            background_path (str): the path to the image corresponding to the sprite of the button
+            background_path (ImagePath | None): path to the background image.
             rendered_text_lines (Sequence[pygame.Surface]): the sequence of text lines in order that should be clipped
                 on the surface
         """

@@ -13,7 +13,7 @@ import pygame
 from .box_element import BoxElement
 from ..configuration import _default_sprites, _default_fonts, _default_colors
 from ..constants import BUTTON_SIZE
-from ..type_definitions import Position, Margin
+from ..type_definitions import Position, Margin, ImagePath
 
 
 class Button(BoxElement):
@@ -30,9 +30,8 @@ class Button(BoxElement):
         size (tuple[int, int]): the size of the button following the format "(width, height)", defaults to BUTTON_SIZE.
         title (str): the text that should be displayed at the center of the element.
         position (Position): the position of the element on the screen.
-        background_path (str): the path to the image corresponding to the sprite of the element.
-        background_hover_path (str): the path to the image corresponding to the sprite of the element
-            when it has the focus.
+        background_path (ImagePath | None): path to the background image.
+        background_hover_path (ImagePath | None): path to the hover background image.
         no_background (bool): specify whether a background should be present or not, defaults to False.
         margin (Margin): a tuple containing the margins of the box.
             Should be in the form "(top_margin, right_margin, bottom_margin, left_margin)", defaults to (0, 0, 0, 0).
@@ -60,8 +59,8 @@ class Button(BoxElement):
         size: tuple[int, int] = BUTTON_SIZE,
         title: str = "",
         position: Position = pygame.Vector2(0, 0),
-        background_path: str | None = None,
-        background_hover_path: str | None = None,
+        background_path: ImagePath | None = None,
+        background_hover_path: ImagePath | None = None,
         no_background: bool = False,
         margin: Margin = (0, 0, 0, 0),
         disabled: bool = False,
@@ -140,7 +139,9 @@ class Button(BoxElement):
         return [font.render(text_line, True, text_color) for text_line in text_lines]
 
     def render_sprite(
-        self, background_path: str | None, rendered_text_lines: Sequence[pygame.Surface]
+        self,
+        background_path: ImagePath | None,
+        rendered_text_lines: Sequence[pygame.Surface],
     ) -> pygame.Surface:
         """
         Compute the rendering of the button with the given background and text lines.
@@ -150,7 +151,7 @@ class Button(BoxElement):
              pygame.Surface: the generated surface.
 
         Keyword arguments:
-            background_path (str | None): the path to the image corresponding to the sprite of the button.
+            background_path (ImagePath | None): path to the background image.
             rendered_text_lines (Sequence[pygame.Surface]): the sequence of text lines in order that should be clipped
                 on the surface.
         """
